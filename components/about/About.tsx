@@ -6,18 +6,19 @@ export default function About() {
     <section id="about" className="relative mx-auto max-w-7xl px-6 py-10 sm:px-16 sm:py-16">
       <SectionHeading eyebrow="Introduction" title="About Me." />
       <Reveal as="p" className="mt-4 max-w-6xl text-[17px] leading-[30px] text-secondary">
-        For over three years, I ran a software development agency as a self-taught developer, designing, building,
-        and shipping production-ready web and mobile applications for real-world users. That founder background taught
-        me that: great software isn&apos;t measured by lines of code, but by reliability, performance, and whether it 
-        actually solves a problem faced by the users.
+        For more than three years, I ran my own software development agency as a self-taught developer. I designed,
+        built, and shipped production-ready web and mobile applications used by real customers. Running the business taught
+        me that good software isn&apos;t measured in lines of code. It&apos;s measured by how reliable and fast it is,
+        and by whether it actually solves the user&apos;s problem.
         <br />
         <br />
-        To formalize my engineering foundation with rigorous theory and systems principles, I am pursuing an
-        Associate’s Degree in Computer Science at Massachusetts Bay Community College. I'll graduate in the fall of 2027. My technical focus is in the
-        field of software engineering.
+        I&apos;m now pursuing an Associate&apos;s Degree in Computer Science at Massachusetts Bay Community College,
+        where I&apos;m backing that hands-on experience with formal training in Computer Science theory and systems.
+        I&apos;m focusing on software engineering and expect to graduate in Fall 2027.
         <br />
         <br />
-        Alongside my studies, I also work as a Student Assistant in MassBay’s Career Services Office, creating automated resources that support the team’s career services work.
+        Alongside my studies, I work as a Student Assistant in MassBay&apos;s Career Services Office, where I build
+        automated tools and resources that make the team&apos;s work more efficiently.      
       </Reveal>
     </section>
   );

@@ -35,7 +35,7 @@ export const experience: Job[] = [
   },
   {
     title: 'Web / Mobile Developer',
-    company: 'BELUGA TECH',
+    company: 'BELUGA TECH SOLUTIONS',
     date: 'Aug 2021 - Dec 2024',
     iconText: 'BT',
     iconClass: 'font-black text-black text-lg',
