@@ -97,14 +97,16 @@ export const projects: Project[] = [
   // },
   {
     title: 'Protea Hair Collection',
-    cover: { label: 'Protea Hair Collection', gradient: 'from-cyan-500/40' },
-    links: [],
+    cover: { image: '/images/protea-hair-collection.png', alt: 'Protea Hair Collection' },
+    links: [
+      { type: 'github', href: 'https://github.com/gavin-waako/theme-shifter' },
+      { type: 'live', href: 'https://github.com/gavin-waako/theme-shifter' },
+    ],
     description:
       'Protea Hair Collection is an e-commerce website for a South African natural hair brand selling human-hair wigs. It features a full-width image carousel, product grids you can filter with tabs, shoppable video cards and a layout that adapts to phones.',
     tags: [
       { text: '#E-commerce', color: 'blue' },
-      { text: '#Responsive Web', color: 'green' },
-      { text: '#UI/UX Design', color: 'orange' },
+      { text: '#UI/UX Design', color: 'green' },
     ],
   },
   // {
