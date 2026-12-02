@@ -95,18 +95,18 @@ export const projects: Project[] = [
   //     { text: '#tag', color: 'orange' },
   //   ],
   // },
-  // {
-  //   title: 'Dark Dindy',
-  //   cover: { label: 'Project Six', gradient: 'from-cyan-500/40' },
-  //   links: [],
-  //   description:
-  //     'Placeholder description. Replace this with a short summary of what you built, the problem it solves and the impact it had.',
-  //   tags: [
-  //     { text: '#tag', color: 'blue' },
-  //     { text: '#tag', color: 'green' },
-  //     { text: '#tag', color: 'orange' },
-  //   ],
-  // },
+  {
+    title: 'Protea Hair Collection',
+    cover: { label: 'Protea Hair Collection', gradient: 'from-cyan-500/40' },
+    links: [],
+    description:
+      'Protea Hair Collection is an e-commerce website for a South African natural hair brand selling human-hair wigs. It features a full-width image carousel, product grids you can filter with tabs, shoppable video cards and a layout that adapts to phones.',
+    tags: [
+      { text: '#E-commerce', color: 'blue' },
+      { text: '#Responsive Web', color: 'green' },
+      { text: '#UI/UX Design', color: 'orange' },
+    ],
+  },
   // {
   //   title: 'Project Seven',
   //   cover: { label: 'Project Seven', gradient: 'from-violet-500/40' },
