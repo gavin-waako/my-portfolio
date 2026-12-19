@@ -44,13 +44,12 @@ function Slider({
   const { images } = moment;
   const multi = images.length > 1;
   const swipe = useSwipe(onStep);
-  const arrow =
-    'absolute top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:scale-110 hover:bg-accent';
+  const arrow = `absolute top-1/2 z-10 flex ${large ? 'h-9 w-9' : 'h-7 w-7'} -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:scale-110 hover:bg-accent`;
 
   return (
-    <div className={`relative w-full overflow-hidden ${large ? 'rounded-2xl bg-black' : 'aspect-[4/3]'}`} {...swipe}>
+    <div className={`relative w-full overflow-hidden ${large ? 'rounded-2xl bg-black' : 'aspect-[3/2] bg-black-100'}`} {...swipe}>
       <div
-        className="flex h-full transition-transform duration-500 ease-out motion-reduce:transition-none"
+        className={`flex transition-transform duration-500 ease-out motion-reduce:transition-none ${large ? 'h-full' : 'absolute inset-0'}`}
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         {images.map((img, i) => {
@@ -90,16 +89,16 @@ function Slider({
 
       {multi && (
         <>
-          <button type="button" onClick={() => onStep(-1)} aria-label="Previous photo" className={`${arrow} left-3`}>
+          <button type="button" onClick={() => onStep(-1)} aria-label="Previous photo" className={`${arrow} left-2`}>
             <ChevronLeftIcon />
           </button>
-          <button type="button" onClick={() => onStep(1)} aria-label="Next photo" className={`${arrow} right-3`}>
+          <button type="button" onClick={() => onStep(1)} aria-label="Next photo" className={`${arrow} right-2`}>
             <ChevronRightIcon />
           </button>
-          <span className="absolute right-3 top-3 z-10 rounded-full bg-black/60 px-2.5 py-0.5 text-[12px] font-semibold text-white backdrop-blur-sm">
+          <span className="absolute right-2 top-2 z-10 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
             {index + 1} / {images.length}
           </span>
-          <div className="absolute bottom-3 left-0 right-0 z-10 flex justify-center gap-2">
+          <div className="absolute bottom-2 left-0 right-0 z-10 flex justify-center gap-1.5">
             {images.map((_, i) => (
               <button
                 key={i}
@@ -123,7 +122,7 @@ function MomentCard({ moment, onOpen }: { moment: FeaturedMoment; onOpen: (image
   const n = moment.images.length;
 
   return (
-    <article className="group overflow-hidden rounded-2xl bg-tertiary transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(145,94,255,.5)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-tertiary transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(145,94,255,.5)]">
       <Slider
         moment={moment}
         index={index}
@@ -131,13 +130,13 @@ function MomentCard({ moment, onOpen }: { moment: FeaturedMoment; onOpen: (image
         onJump={setIndex}
         onImageClick={() => onOpen(index)}
       />
-      <div className="p-5">
-        <p className="text-sm font-semibold text-accent">
+      <div className="flex flex-1 flex-col p-4">
+        <p className="truncate text-[12px] font-semibold text-accent">
           {moment.date}
           {n > 1 && <span className="ml-2 font-normal text-secondary">· {n} photos</span>}
         </p>
-        <h3 className="mt-1 text-[20px] font-bold text-white">{moment.title}</h3>
-        <p className="mt-2 line-clamp-2 text-[14px] text-secondary">{moment.caption}</p>
+        <h3 className="mt-0.5 truncate text-[16px] font-bold leading-snug text-white" title={moment.title}>{moment.title}</h3>
+        <p className="mt-1.5 line-clamp-2 min-h-[40px] text-[13px] leading-[20px] text-secondary">{moment.caption}</p>
       </div>
     </article>
   );
@@ -186,7 +185,7 @@ export default function FeaturedGallery({
   return (
     <>
       {/* Filter tabs */}
-      <div className="mt-8 flex flex-wrap gap-3" role="tablist" aria-label="Filter events">
+      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter events">
         {tabs.map((tab) => {
           const active = tab === filter;
           return (
@@ -196,7 +195,7 @@ export default function FeaturedGallery({
               role="tab"
               aria-selected={active}
               onClick={() => setFilter(tab)}
-              className={`rounded-full border px-4 py-1.5 text-[14px] font-medium transition ${
+              className={`rounded-full border px-3 py-1 text-[13px] font-medium transition ${
                 active
                   ? 'border-accent bg-accent text-white'
                   : 'border-white/10 bg-tertiary text-secondary hover:border-accent/60 hover:text-white'
@@ -209,9 +208,9 @@ export default function FeaturedGallery({
       </div>
 
       {/* Grid of events */}
-      <ul className="mt-8 grid list-none grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid list-none auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((m) => (
-          <li key={`${m.title}-${m.date}`}>
+          <li key={`${m.title}-${m.date}`} className="h-full">
             <MomentCard moment={m} onOpen={(index) => setOpen({ moment: m, index })} />
           </li>
         ))}
