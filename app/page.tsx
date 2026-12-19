@@ -5,6 +5,7 @@ import About from '../components/about/About';
 import WorkExperience from '../components/work/WorkExperience';
 import Technologies from '../components/technologies/Technologies';
 import Projects from '../components/projects/Projects';
+import Featured from '../components/featured/Featured';
 import Education from '../components/education/Education';
 import Publications from '../components/publications/Publications';
 import Certifications from '../components/certifications/Certifications';
@@ -20,6 +21,7 @@ export default function Home() {
       <WorkExperience />
       <Technologies />
       <Projects />
+      <Featured />
       <Education />
       <Publications />
       <Certifications />
