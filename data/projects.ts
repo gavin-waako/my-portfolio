@@ -19,7 +19,7 @@ export const projects: Project[] = [
     cover: { image: '/images/door-buster-game.png', alt: 'Door Buster - Java Game' },
     links: [
       { type: 'github', href: 'https://github.com/gavin-waako/door-buster-hashmap-game' },
-      { type: 'live', href: 'https://github.com/gavin-waako/door-buster-hashmap-game' },
+      { type: 'live', href: 'https://gavin-waako.github.io/door-buster-hashmap-game/' },
     ],
     description:
       'DoorBuster is a simple 2D multiplayer adventure game set inside a large fortress made of connected rooms. Advance through the chambers, collect items to stay alive, and survive the hazards.',
