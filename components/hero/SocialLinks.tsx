@@ -12,7 +12,7 @@ const iconById: Record<string, ReactElement> = {
 // Row of social icons + the "Download Resume" button.
 export default function SocialLinks() {
   return (
-    <div className="mt-4 flex items-center gap-4">
+    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-4 sm:gap-x-4 lg:flex-nowrap">
       {socialLinks.map((link) => (
         <a
           key={link.id}
@@ -26,10 +26,10 @@ export default function SocialLinks() {
         </a>
       ))}
 
-      <a href={resumeHref} target="_blank" rel="noopener noreferrer" aria-label="Download Resume">
+      <a href={resumeHref} target="_blank" rel="noopener noreferrer" aria-label="Download Resume" className="w-full sm:w-auto">
         <button
           type="button"
-          className="ml-2 inline-flex w-fit items-center gap-2 rounded-xl bg-white px-6 py-2 font-bold text-tertiary shadow-md shadow-primary outline-hidden transition duration-300 hover:scale-110 hover:opacity-80"
+          className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-6 py-3 font-bold text-tertiary sm:w-fit sm:py-2 md:ml-2 lg:whitespace-normal shadow-md shadow-primary outline-hidden transition duration-300 hover:scale-110 hover:opacity-80"
         >
           <ResumeIcon />
           Download Resume
